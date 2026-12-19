@@ -1,0 +1,18 @@
+name: Build APK
+on: [push, workflow_dispatch]
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Install Flet
+        run: pip install flet
+      - name: Build APK
+        run: yes | flet build apk --project "FamilyExpenses" --org "com.family.expenses"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: FamilyExpenses-APK
+          path: build/apk/*.apk
